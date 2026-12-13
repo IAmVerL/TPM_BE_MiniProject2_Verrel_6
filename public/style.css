@@ -1,0 +1,34 @@
+:root {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  color: #193d33;
+  background: #f6f6ef;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(1080px, 92%); margin: 0 auto 3rem; }
+header { border-bottom: 2px solid #215641; padding: clamp(2.4rem, 6vw, 5rem) 0 1.8rem; }
+h1 { font: 500 clamp(2.8rem, 6vw, 5rem)/1.02 Georgia, serif; letter-spacing: -.05em; margin: 0; }
+header p { font-size: 1.05rem; margin-bottom: 0; }
+.kolom { display: grid; grid-template-columns: minmax(235px, 1fr) minmax(0, 2.1fr); gap: clamp(1rem, 4vw, 3.5rem); margin-top: 2rem; align-items: start; }
+form { padding: 1.35rem; background: #fff; border: 1px solid #c7d4c8; border-radius: .65rem; }
+h2 { margin: 0; font: 500 1.6rem Georgia, serif; }
+label { display: block; margin-bottom: .45rem; font-weight: 600; }
+input, select, button { font: inherit; color: inherit; }
+input, select { width: 100%; border: 1px solid #9caf9f; padding: .62rem; border-radius: .35rem; background: white; }
+button { border: 1px solid #adbeaf; border-radius: .35rem; background: transparent; cursor: pointer; padding: .45rem .66rem; }
+button:hover { background: #e5eee4; }
+button:disabled { opacity: .55; cursor: wait; }
+#simpan { background: #205b42; color: white; border-color: #205b42; }
+#pesan { line-height: 1.45; margin-bottom: 0; }
+#pesan:empty { margin: 0; }
+.kepala-daftar, .aksi { display: flex; align-items: center; gap: .4rem; }
+.kepala-daftar { justify-content: space-between; margin: .3rem 0 1rem; }
+ul { margin: 0; padding: 0; list-style: none; }
+li { border-top: 1px solid #c7d4c8; padding: .8rem 0; display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: .8rem; }
+strong, small { display: block; overflow-wrap: anywhere; }
+small { margin-top: .3rem; color: #52665c; }
+.hilang, .ditemukan { padding: .25rem .55rem; border-radius: 1rem; font-size: .82rem; }
+.hilang { background: #f5e5c7; color: #71450e; }
+.ditemukan { background: #dcece0; color: #245739; }
+@media (max-width: 720px) { .kolom { grid-template-columns: 1fr; } }
+@media (max-width: 450px) { li { grid-template-columns: 1fr auto; } .aksi { grid-column: 1 / -1; } }

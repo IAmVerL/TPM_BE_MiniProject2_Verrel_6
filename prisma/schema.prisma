@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum StatusLaporan {
+  Hilang
+  Ditemukan
+}
+
+model Kategori {
+  id      Int       @id @default(autoincrement())
+  nama    String    @unique @db.VarChar(60)
+  laporan Laporan[]
+}
+
+model Laporan {
+  id         Int           @id @default(autoincrement())
+  nama       String        @db.VarChar(80)
+  lantai     Int
+  status     StatusLaporan
+  kategoriId Int
+  kategori   Kategori      @relation(fields: [kategoriId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([kategoriId])
+}

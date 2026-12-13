@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pos Temu Kampus</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Pos Temu Kampus</h1>
+      <p>Catat barang hilang atau ditemukan di kampus.</p>
+    </header>
+    <div class="kolom">
+      <form id="form-laporan">
+        <h2 id="judul-form">Laporan baru</h2>
+        <p>
+          <label for="nama">Nama barang</label>
+          <input id="nama" type="text" maxlength="80" required>
+        </p>
+        <p>
+          <label for="lantai">Lantai</label>
+          <input id="lantai" type="number" min="0" max="30" step="1" required>
+        </p>
+        <p>
+          <label for="status">Status</label>
+          <select id="status" required>
+            <option value="">Pilih status</option>
+            <option>Hilang</option>
+            <option>Ditemukan</option>
+          </select>
+        </p>
+        <p>
+          <label for="kategori">Kategori</label>
+          <select id="kategori" required>
+            <option value="">Pilih kategori</option>
+          </select>
+        </p>
+        <button id="simpan" type="submit">Tambah laporan</button>
+        <button id="batal" type="button" hidden>Batal</button>
+        <p id="pesan" role="status" aria-live="polite"></p>
+      </form>
+      <section aria-labelledby="judul-daftar">
+        <div class="kepala-daftar">
+          <h2 id="judul-daftar">Daftar laporan</h2>
+          <button id="muat" type="button">Muat ulang</button>
+        </div>
+        <ul id="daftar"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
